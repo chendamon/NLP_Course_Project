@@ -1,0 +1,125 @@
+{
+  "parents": {
+    "v3": 1.6085,
+    "v5": 2.776,
+    "tm01": 2.0012,
+    "tm02": 2.1389,
+    "v9r1": 1.3742
+  },
+  "cosines": {
+    "v3": {
+      "v3": 1.0,
+      "v5": 0.4166,
+      "tm01": -0.0002,
+      "tm02": 0.0003,
+      "v9r1": 0.022
+    },
+    "v5": {
+      "v3": 0.4166,
+      "v5": 1.0,
+      "tm01": 0.0134,
+      "tm02": 0.0144,
+      "v9r1": 0.0211
+    },
+    "tm01": {
+      "v3": -0.0002,
+      "v5": 0.0134,
+      "tm01": 1.0,
+      "tm02": 0.7882,
+      "v9r1": 0.4119
+    },
+    "tm02": {
+      "v3": 0.0003,
+      "v5": 0.0144,
+      "tm01": 0.7882,
+      "tm02": 1.0,
+      "v9r1": 0.3583
+    },
+    "v9r1": {
+      "v3": 0.022,
+      "v5": 0.0211,
+      "tm01": 0.4119,
+      "tm02": 0.3583,
+      "v9r1": 1.0
+    }
+  },
+  "merges": {
+    "m5_v3_70_v5_15_tm02_35": {
+      "weights": {
+        "v3": 0.7,
+        "v5": 0.15,
+        "tm02": 0.35
+      },
+      "rank": 32,
+      "alpha": 64,
+      "frob_norm": 1.5491,
+      "energy_retained_pct": 99.9154,
+      "path": "<PROJECT_ROOT>/experiments/qwen3-lora-sft/round2_merge/merged_adapters/m5_v3_70_v5_15_tm02_35"
+    },
+    "m6_v3_65_v5_20_tm02_45": {
+      "weights": {
+        "v3": 0.65,
+        "v5": 0.2,
+        "tm02": 0.45
+      },
+      "rank": 32,
+      "alpha": 64,
+      "frob_norm": 1.6806,
+      "energy_retained_pct": 99.8907,
+      "path": "<PROJECT_ROOT>/experiments/qwen3-lora-sft/round2_merge/merged_adapters/m6_v3_65_v5_20_tm02_45"
+    },
+    "m7_v3_55_v5_20_tm02_35_v9_20": {
+      "weights": {
+        "v3": 0.55,
+        "v5": 0.2,
+        "tm02": 0.35,
+        "v9r1": 0.2
+      },
+      "rank": 32,
+      "alpha": 64,
+      "frob_norm": 1.5198,
+      "energy_retained_pct": 99.8553,
+      "path": "<PROJECT_ROOT>/experiments/qwen3-lora-sft/round2_merge/merged_adapters/m7_v3_55_v5_20_tm02_35_v9_20"
+    },
+    "m8_v3_65_v5_15_tm02_35_v9_20": {
+      "weights": {
+        "v3": 0.65,
+        "v5": 0.15,
+        "tm02": 0.35,
+        "v9r1": 0.2
+      },
+      "rank": 32,
+      "alpha": 64,
+      "frob_norm": 1.561,
+      "energy_retained_pct": 99.8776,
+      "path": "<PROJECT_ROOT>/experiments/qwen3-lora-sft/round2_merge/merged_adapters/m8_v3_65_v5_15_tm02_35_v9_20"
+    },
+    "m9_v3_55_v5_25_tm01_20_tm02_25": {
+      "weights": {
+        "v3": 0.55,
+        "v5": 0.25,
+        "tm01": 0.2,
+        "tm02": 0.25
+      },
+      "rank": 32,
+      "alpha": 64,
+      "frob_norm": 1.6045,
+      "energy_retained_pct": 99.8657,
+      "path": "<PROJECT_ROOT>/experiments/qwen3-lora-sft/round2_merge/merged_adapters/m9_v3_55_v5_25_tm01_20_tm02_25"
+    },
+    "m10_v3_65_v5_20_tm01_20_tm02_25_v9_15": {
+      "weights": {
+        "v3": 0.65,
+        "v5": 0.2,
+        "tm01": 0.2,
+        "tm02": 0.25,
+        "v9r1": 0.15
+      },
+      "rank": 32,
+      "alpha": 64,
+      "frob_norm": 1.698,
+      "energy_retained_pct": 99.8632,
+      "path": "<PROJECT_ROOT>/experiments/qwen3-lora-sft/round2_merge/merged_adapters/m10_v3_65_v5_20_tm01_20_tm02_25_v9_15"
+    }
+  }
+}

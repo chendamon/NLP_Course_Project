@@ -1,0 +1,142 @@
+[
+  {
+    "id": "multi_turn_base_65",
+    "task_type": "multi_turn_base",
+    "scenario": 65,
+    "group": 65,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_base_77",
+    "task_type": "multi_turn_base",
+    "scenario": 77,
+    "group": 77,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_base_142",
+    "task_type": "multi_turn_base",
+    "scenario": 142,
+    "group": 142,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_base_161",
+    "task_type": "multi_turn_base",
+    "scenario": 161,
+    "group": 161,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_base_25",
+    "task_type": "multi_turn_base",
+    "scenario": 25,
+    "group": 25,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_long_context_77",
+    "task_type": "multi_turn_long_context",
+    "scenario": 77,
+    "group": 77,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_long_context_5",
+    "task_type": "multi_turn_long_context",
+    "scenario": 5,
+    "group": 5,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_long_context_169",
+    "task_type": "multi_turn_long_context",
+    "scenario": 169,
+    "group": 169,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_long_context_58",
+    "task_type": "multi_turn_long_context",
+    "scenario": 58,
+    "group": 58,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_long_context_69",
+    "task_type": "multi_turn_long_context",
+    "scenario": 69,
+    "group": 69,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_miss_func_62",
+    "task_type": "multi_turn_miss_func",
+    "scenario": 62,
+    "group": 62,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_miss_func_66",
+    "task_type": "multi_turn_miss_func",
+    "scenario": 66,
+    "group": 66,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_miss_func_9",
+    "task_type": "multi_turn_miss_func",
+    "scenario": 9,
+    "group": 9,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_miss_func_110",
+    "task_type": "multi_turn_miss_func",
+    "scenario": 110,
+    "group": 110,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_miss_func_5",
+    "task_type": "multi_turn_miss_func",
+    "scenario": 5,
+    "group": 5,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_miss_param_162",
+    "task_type": "multi_turn_miss_param",
+    "scenario": 162,
+    "group": 162,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_miss_param_173",
+    "task_type": "multi_turn_miss_param",
+    "scenario": 173,
+    "group": 173,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_miss_param_87",
+    "task_type": "multi_turn_miss_param",
+    "scenario": 87,
+    "group": 87,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_miss_param_138",
+    "task_type": "multi_turn_miss_param",
+    "scenario": 138,
+    "group": 138,
+    "split": "train"
+  },
+  {
+    "id": "multi_turn_miss_param_142",
+    "task_type": "multi_turn_miss_param",
+    "scenario": 142,
+    "group": 142,
+    "split": "train"
+  }
+]

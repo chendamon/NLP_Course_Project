@@ -1,0 +1,62 @@
+{
+  "server": "<GPU_SERVER_HOST>",
+  "project_root": "<PROJECT_ROOT>",
+  "models_and_checkpoints": [
+    {
+      "name": "Qwen3-1.7B (Base)",
+      "type": "open_source_base_bf16",
+      "server_path": "<PROJECT_ROOT>/models/Qwen3-1.7B",
+      "upstream_source": "https://huggingface.co/Qwen/Qwen3-1.7B",
+      "approx_size": "3.4 GB",
+      "bfcl_full_overall": "31.74% (3-run mean)"
+    },
+    {
+      "name": "Qwen3-32B (Local Teacher)",
+      "type": "open_source_teacher_bf16",
+      "server_path": "<PROJECT_ROOT>/models/Qwen3-32B",
+      "upstream_source": "https://modelscope.cn/models/Qwen/Qwen3-32B",
+      "approx_size": "65.54 GB (SHA-256 verified)",
+      "bfcl_full_overall": "49.01%"
+    },
+    {
+      "name": "m4 (Qwen3-1.7B-M4-merged)",
+      "type": "merged_bf16_weights",
+      "recipe": "0.55*v3 + 0.25*v5 + 0.35*tm02 (||dW||_F = 1.53)",
+      "server_path": "<PROJECT_ROOT>/models/Qwen3-1.7B-M4-merged",
+      "approx_size": "3.4 GB",
+      "bfcl_full_overall": "34.01% (ALL-TIME BEST)"
+    },
+    {
+      "name": "rkl32b-ck20",
+      "type": "lora_adapter_on_m4",
+      "recipe": "Qwen3-32B Top-32 Reverse-KL OPD (w_think=0.20, w_action=1.00, ref_kl=0.05, lr=1e-5, 20 steps, ||dW||_F=0.2757)",
+      "server_path": "<PROJECT_ROOT>/experiments/qwen3-lora-sft/opd_32b_rkl/train_run/checkpoints/checkpoint-20",
+      "approx_size": "~70 MB",
+      "bfcl_full_overall": "33.77% (OPD BEST)"
+    },
+    {
+      "name": "opd-ck10",
+      "type": "lora_adapter_on_m4",
+      "recipe": "qwen3.8-flash On-Policy DPO (1,280 pairs, beta=0.1, lr=5e-6, 10 steps, ||dW||_F=0.0574)",
+      "server_path": "<PROJECT_ROOT>/experiments/qwen3-lora-sft/opd_m4_without/train_run/checkpoints/checkpoint-10",
+      "approx_size": "~70 MB",
+      "bfcl_full_overall": "33.27% (P95 54.98s, trunc 29)"
+    },
+    {
+      "name": "fullft-ck96",
+      "type": "full_parameter_bf16_checkpoint",
+      "recipe": "11,999 golden mix (V3+V45+ToolMind+Base), lr=3e-6, 0.50 epoch (96 steps)",
+      "server_path": "<PROJECT_ROOT>/experiments/qwen3-lora-sft/full_ft_golden_sft/train_run/checkpoints/checkpoint-96",
+      "approx_size": "3.4 GB",
+      "bfcl_dev630_without": "47.50% (Mem 1.33%)"
+    },
+    {
+      "name": "SkillOpt best_skill.md",
+      "type": "training_free_skill_markdown",
+      "recipe": "4-epoch SkillOpt on 192-group zero-leakage BFCL MT split (optimizer: qwen3.8-flash)",
+      "server_path": "<PROJECT_ROOT>/experiments/skillopt/bfcl_v4/runs/qwen3-1.7b-empty-4ep-gpu3-20261216/best_skill.md",
+      "approx_size": "6.7 KB",
+      "bfcl_mt400_acc": "15.00% (vs 14.75% empty skill)"
+    }
+  ]
+}

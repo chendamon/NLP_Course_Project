@@ -1,0 +1,35 @@
+# Interface specification, NOT a launchable single_v3/verl PPO config.
+requires_stateful_agent_loop: true
+simulated_tasks:
+  train: ${oc.env:GRPO_ROOT}/rl_data/tool_multiturn_v1_bfcl_v2/rl/train.parquet
+  dev: ${oc.env:GRPO_ROOT}/rl_data/tool_multiturn_v1_bfcl_v2/rl/dev.parquet
+  episode_sampling_probability: 0.75
+  runner: ${oc.env:GRPO_ROOT}/rl_data/multiturn_v1_src/runtime.py
+  entrypoint: run_model
+  rollouts_per_initial_state: 4
+  isolate_environment_per_rollout: true
+  reward: "complete=1; completed_user_goals*0.1 capped at0.3 otherwise; constraint violations=0"
+retention_tasks:
+  train: ${oc.env:GRPO_ROOT}/rl_data/tool_multiturn_v1_bfcl_v2/retention/train.parquet
+  dev: ${oc.env:GRPO_ROOT}/rl_data/tool_multiturn_v1_bfcl_v2/retention/dev.parquet
+  episode_sampling_probability: 0.25
+  reward_path: ${oc.env:GRPO_ROOT}/rl_data/rebuild_v3/reward.py
+  reward_name: compute_score
+algorithm:
+  estimator: grpo
+  group: same_initial_scenario
+  kl_reference: frozen_sft_checkpoint
+  kl_loss_coefficient: 0.001
+  loss_tokens: assistant_generated_only
+context:
+  max_input_tokens: 12288
+  max_output_tokens_per_step: 2048
+  native_model_limit: 40960
+  max_steps_per_user_turn: 12
+  max_steps_per_episode: 48
+  observation_archive: exact_retrieval
+  history_archive: whole_completed_turns
+  oversized_current_request: controlled_failure_before_model_request
+
+# Protocol is enforced by the executable launcher and shared parser.
+output_protocol: bfcl_qwen_fc_v2

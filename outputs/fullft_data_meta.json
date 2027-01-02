@@ -1,0 +1,13 @@
+{
+  "total_kept": 11285,
+  "skipped": 714,
+  "by_source": {
+    "V45": 2999,
+    "base": 2285,
+    "ToolMind": 2668,
+    "V3": 3333
+  },
+  "max_len": 4096,
+  "think_weight": 0.05,
+  "action_weight": 1.0
+}

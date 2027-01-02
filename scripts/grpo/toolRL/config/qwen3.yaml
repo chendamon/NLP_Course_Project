@@ -1,0 +1,16 @@
+defaults:
+  - ppo_trainer
+  - common
+  - _self_
+hydra:
+  searchpath:
+    - file://${oc.env:TOOLRL_VERL_CONFIG}
+data:
+  apply_chat_template_kwargs:
+    enable_thinking: true
+actor_rollout_ref:
+  model:
+    path: ${oc.env:GRPO_BASE_MODEL,Qwen/Qwen3-1.7B}
+custom_reward_function:
+  reward_kwargs:
+    restore_think_prefix: false

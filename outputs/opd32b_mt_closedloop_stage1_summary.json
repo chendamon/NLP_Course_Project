@@ -1,0 +1,33 @@
+{
+  "elapsed_sec": 794.2,
+  "episodes_total": 900,
+  "episodes_success": 215,
+  "episodes_success_rate": 23.89,
+  "per_kind_success": {
+    "authorization_boundary": "2/65 (3.1%)",
+    "authorization_correction": "2/65 (3.1%)",
+    "clarification": "0/75 (0.0%)",
+    "dependent_chain": "1/90 (1.1%)",
+    "feedback_change": "0/90 (0.0%)",
+    "idempotent_stop": "0/60 (0.0%)",
+    "loop_correction": "62/80 (77.5%)",
+    "missing_capability": "75/75 (100.0%)",
+    "nested_schema": "0/25 (0.0%)",
+    "no_tool": "14/20 (70.0%)",
+    "parallel_read": "32/40 (80.0%)",
+    "parallel_write": "0/40 (0.0%)",
+    "reasonable_error": "3/70 (4.3%)",
+    "revision_recovery": "4/80 (5.0%)",
+    "schema_selection": "20/25 (80.0%)"
+  },
+  "end_reasons": {
+    "None": 900
+  },
+  "raw_turns_total": 1705,
+  "clean_turns_total": 1053,
+  "selected_closedloop_turns": 1053,
+  "selected_cl_turn_ge1": 485,
+  "selected_cl_from_failed_ep": 597,
+  "anchor_turns": 642,
+  "final_rollouts_total": 1695
+}

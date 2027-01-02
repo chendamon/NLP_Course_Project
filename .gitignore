@@ -1,0 +1,20 @@
+﻿# Environment & secrets
+.env
+.env.*
+*.key
+*.pem
+id_rsa*
+
+# Python & caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Large model weights, raw runs & logs
+models/
+*.safetensors
+*.bin
+*.pt
+runs/
+logs/

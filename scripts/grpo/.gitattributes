@@ -1,0 +1,2 @@
+# bootstrap.sh compares this licensed upstream file byte for byte, including whitespace.
+toolRL/vendor/rlla.py -text -whitespace

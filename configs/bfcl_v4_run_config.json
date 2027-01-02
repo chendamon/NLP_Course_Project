@@ -1,0 +1,100 @@
+{
+  "status": "snapshot",
+  "benchmark": "BFCL V4",
+  "source_commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+  "source_root": "<PROJECT_ROOT>/benchmarks/gorilla/berkeley-function-call-leaderboard",
+  "python": "<PROJECT_ROOT>/.venv-bfcl/bin/python",
+  "bfcl_project_root": "<PROJECT_ROOT>/experiments/bfcl-v4/runs/qwen3-1.7b-rkl32b-ck20-gpu4567-thinking-full-1x-c256-20261217T152818Z",
+  "endpoint": "http://127.0.0.1:18970/v1",
+  "served_model": "Qwen3-1.7B-M4-RKL32B-ck20",
+  "bfcl_model_id": "Qwen/Qwen3-1.7B-FC",
+  "model_path": "<PROJECT_ROOT>/models/Qwen3-1.7B-M4-merged",
+  "skip_server_setup": true,
+  "eval_device": "cpu",
+  "inference_physical_gpu": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "service_max_model_len": 32768,
+  "model_config_max_position_embeddings": 40960,
+  "upstream_completion_budget_cap": 4096,
+  "generation_settings": {
+    "thinking": true,
+    "temperature": 0.6,
+    "max_output_tokens": 4096,
+    "num_threads": 256,
+    "test_categories": "all_scoring",
+    "thinking_implementation": "QwenFCHandler assistant prefill <think>\\n on each generation; raw completions API",
+    "thinking_budget": "shared with final answer/tool calls within max_output_tokens=4096",
+    "top_p": 0.95,
+    "top_k": 20,
+    "sampling_source": "model_service_defaults",
+    "sampling_parameters_sent_by_client": {},
+    "other_sampling_parameters": "unspecified; inherit vLLM defaults",
+    "repetitions": 1,
+    "full_dataset": true
+  },
+  "pending_before_generation": [
+    "three-task BFCL smoke"
+  ],
+  "formal_evaluation_started": true,
+  "runtime_source_root": "<PROJECT_ROOT>/experiments/bfcl-v4/runs/qwen3-1.7b-rkl32b-ck20-gpu4567-thinking-full-1x-c256-20261217T152818Z/runtime",
+  "local_patch": "<PROJECT_ROOT>/experiments/bfcl-v4/runs/qwen3-1.7b-sft-v8a-ck600-thinking-full-1x-c192-20261214T024522Z/patches/context-budget.patch",
+  "context_budget": {
+    "context_limit": 32768,
+    "output_limit": 4096,
+    "reserve_tokens": 2,
+    "formula": "min(4096, effective_context_limit - input_tokens - 2)",
+    "effective_context_limit": "min(model_config_limit, configured_limit, server_reported_limit)",
+    "count_input": "fully formatted prompt, including tools and history; recomputed per call",
+    "overflow": "record context_budget_exceeded and retain sample; do not send request or truncate prompt",
+    "logging": "context_budget_events in each result; finish_reason and output_truncated_calls"
+  },
+  "served_model_aliases": [
+    "Qwen3-1.7B-M4-RKL32B-ck20"
+  ],
+  "local_patches": [
+    "<PROJECT_ROOT>/experiments/bfcl-v4/runs/qwen3-1.7b-sft-v8a-ck600-thinking-full-1x-c192-20261214T024522Z/patches/context-budget.patch",
+    "<PROJECT_ROOT>/experiments/bfcl-v4/runs/qwen3-1.7b-sft-v8a-ck600-thinking-full-1x-c192-20261214T024522Z/patches/deepseek-search.patch",
+    "<PROJECT_ROOT>/experiments/bfcl-v4/runs/qwen3-1.7b-sft-v8a-ck600-thinking-full-1x-c192-20261214T024522Z/patches/lora-routing.patch",
+    "<PROJECT_ROOT>/experiments/bfcl-v4/runs/qwen3-1.7b-sft-v8a-ck600-thinking-full-1x-c192-20261214T024522Z/patches/server-sampling-defaults.patch",
+    "<PROJECT_ROOT>/experiments/bfcl-v4/runs/qwen3-1.7b-sft-v8a-ck600-thinking-full-1x-c192-20261214T024522Z/patches/thinking-mode.patch"
+  ],
+  "run_directory": "<PROJECT_ROOT>/experiments/bfcl-v4/runs/qwen3-1.7b-rkl32b-ck20-gpu4567-thinking-full-1x-c256-20261217T152818Z",
+  "web_search_status": "api_preflight_passed",
+  "web_search_backend": {
+    "provider": "DeepSeek Search",
+    "endpoint": "https://api.deepseek.com/v1/tools/search",
+    "key_file": "<API_KEY_FILE>",
+    "fetch_backend": "unmodified BFCL direct requests implementation",
+    "snippet_field": "snippet",
+    "no_snippet_respected": true,
+    "need_content": false,
+    "region_mapping": "unsupported; region not applied; recorded in API log",
+    "query_length_limit": 128,
+    "result_count_range": [
+      1,
+      50
+    ],
+    "comparison_note": "BFCL V4 with DeepSeek Search backend; differs from upstream SerpAPI search environment"
+  },
+  "adapter_path": "<PROJECT_ROOT>/experiments/qwen3-lora-sft/opd_32b_rkl/train_run/checkpoints/checkpoint-20",
+  "adapter_sha256": "df212a5d2a4ba6ef40c2aac3d0a2fe22ae96240a60aa0775744e8e3721b79dd9",
+  "selected_checkpoint": 20,
+  "selection_step": 20,
+  "source_version": "rkl32b-ck20",
+  "comparison_note": "Snapshot of BFCL v4 4-replica evaluation config for rkl32b-ck20 (checkpoint-20); legacy template fields from earlier runs were removed.",
+  "inference_physical_gpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "service_replicas": 4,
+  "replica_max_num_seqs": 64,
+  "aggregate_max_num_seqs": 256,
+  "routing": "local least-inflight, one BFCL generation process",
+  "started_at_utc": "2026-12-17T15:35:24.334882+00:00"
+}

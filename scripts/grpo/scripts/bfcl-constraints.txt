@@ -1,0 +1,6 @@
+# Verified with the repository's vLLM 0.8.5 backend; Python 3.10.
+vllm==0.8.5
+transformers==4.51.3
+sentence-transformers==4.1.0
+tokenizers==0.21.4
+socksio==1.0.0

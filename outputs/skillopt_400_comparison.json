@@ -1,0 +1,65 @@
+{
+  "best_step": 35,
+  "best_origin": "step_0035",
+  "best_sha256": "50e2398909cd33f5f88ce5af566d9258d9d52741dd0b334f72670999cd7c5040",
+  "val_initial": 0.165,
+  "val_best": 0.22,
+  "completed": 40,
+  "results": {
+    "overall": {
+      "n": 400,
+      "empty": 59,
+      "best": 60,
+      "empty_pct": 14.75,
+      "best_pct": 15.0,
+      "delta_pp": 0.25,
+      "delta_count": 1,
+      "fix": 31,
+      "regress": 30
+    },
+    "multi_turn_base": {
+      "n": 100,
+      "empty": 15,
+      "best": 17,
+      "empty_pct": 15.0,
+      "best_pct": 17.0,
+      "delta_pp": 2.0,
+      "delta_count": 2,
+      "fix": 9,
+      "regress": 7
+    },
+    "multi_turn_long_context": {
+      "n": 100,
+      "empty": 16,
+      "best": 12,
+      "empty_pct": 16.0,
+      "best_pct": 12.0,
+      "delta_pp": -4.0,
+      "delta_count": -4,
+      "fix": 3,
+      "regress": 7
+    },
+    "multi_turn_miss_func": {
+      "n": 100,
+      "empty": 15,
+      "best": 15,
+      "empty_pct": 15.0,
+      "best_pct": 15.0,
+      "delta_pp": 0.0,
+      "delta_count": 0,
+      "fix": 9,
+      "regress": 9
+    },
+    "multi_turn_miss_param": {
+      "n": 100,
+      "empty": 13,
+      "best": 16,
+      "empty_pct": 13.0,
+      "best_pct": 16.0,
+      "delta_pp": 3.0,
+      "delta_count": 3,
+      "fix": 10,
+      "regress": 7
+    }
+  }
+}

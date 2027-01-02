@@ -1,0 +1,8 @@
+# Pilot config; 100 optimizer steps. GPU execution has not yet been tested.
+defaults:
+  - ppo_trainer
+  - tool_grpo_common
+  - _self_
+hydra:
+  searchpath:
+    - file://${oc.env:TOOLRL_VERL_CONFIG}

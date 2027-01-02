@@ -1,0 +1,23 @@
+# Merge into a complete verl training configuration; this is not a training launch command.
+data:
+  train_files: ${oc.env:GRPO_ROOT}/rl_data/tool_single_v2/train.parquet
+  val_files: ${oc.env:GRPO_ROOT}/rl_data/tool_single_v2/dev.parquet
+  prompt_key: prompt
+  max_prompt_length: 4096
+  max_response_length: 1024
+  truncation: error
+  filter_overlong_prompts: false
+  return_raw_chat: true
+  apply_chat_template_kwargs:
+    enable_thinking: true
+actor_rollout_ref:
+  rollout:
+    max_model_len: 5120
+custom_reward_function:
+  path: ${oc.env:GRPO_ROOT}/rl_data/rebuild_v2/reward.py
+  name: compute_score
+  reward_kwargs:
+    reward_mode: binary
+reward_model:
+  enable: false
+  reward_manager: naive

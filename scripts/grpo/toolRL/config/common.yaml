@@ -1,0 +1,82 @@
+data:
+  train_files: ${oc.env:TOOLRL_ROOT}/upstream/dataset/rlla_4k/train.parquet
+  val_files: ${oc.env:TOOLRL_ROOT}/upstream/dataset/rlla_4k/test.parquet
+  train_batch_size: 512
+  val_batch_size: 80
+  max_prompt_length: 2048
+  max_response_length: 1024
+  truncation: error
+  filter_overlong_prompts: false
+  return_raw_chat: true
+  seed: 42
+actor_rollout_ref:
+  model:
+    enable_gradient_checkpointing: true
+    use_remove_padding: true
+  actor:
+    optim:
+      lr: 1.0e-6
+    ppo_mini_batch_size: 128
+    ppo_micro_batch_size_per_gpu: 1
+    use_dynamic_bsz: true
+    ppo_max_token_len_per_gpu: 4096
+    use_kl_loss: false
+    entropy_coeff: 0.001
+    entropy_from_logits_with_chunking: true
+    entropy_checkpointing: true
+    loss_agg_mode: token-mean
+    use_torch_compile: false
+    fsdp_config:
+      param_offload: false
+      optimizer_offload: false
+  ref:
+    log_prob_micro_batch_size_per_gpu: 1
+    log_prob_use_dynamic_bsz: false
+    fsdp_config:
+      param_offload: true
+  rollout:
+    name: vllm
+    mode: sync
+    n: 4
+    temperature: 1.0
+    top_p: 1.0
+    top_k: -1
+    do_sample: true
+    tensor_model_parallel_size: 1
+    gpu_memory_utilization: 0.6
+    enforce_eager: true
+    max_model_len: 3072
+    max_num_batched_tokens: 8192
+    max_num_seqs: 128
+    log_prob_micro_batch_size_per_gpu: 1
+    log_prob_use_dynamic_bsz: false
+    val_kwargs:
+      n: 1
+      do_sample: false
+      temperature: 0.0
+algorithm:
+  adv_estimator: grpo
+  norm_adv_by_std_in_grpo: true
+  use_kl_in_reward: false
+  kl_ctrl:
+    kl_coef: 0.0
+custom_reward_function:
+  path: ${oc.env:TOOLRL_ROOT}/reward.py
+  name: compute_score
+  reward_kwargs:
+    restore_think_prefix: false
+    reward_mode: structured_v1
+reward_model:
+  enable: false
+  reward_manager: naive
+trainer:
+  project_name: toolrl_reproduction
+  logger: [console]
+  n_gpus_per_node: 2
+  nnodes: 1
+  total_epochs: 15
+  total_training_steps: null
+  val_before_train: true
+  save_freq: 15
+  test_freq: 5
+  resume_mode: disable

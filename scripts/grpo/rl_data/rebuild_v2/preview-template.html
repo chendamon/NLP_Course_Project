@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新版 RL 数据集 · tool_single_v2</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8fa,#14181e);--fg:light-dark(#1e293b,#e6ebf3);--card:light-dark(#fff,#202732);--border:light-dark(#d8dee8,#465060);--accent:light-dark(#255dc1,#8db9ff)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:28px 20px}h1{font-size:26px}h2{font-size:20px;margin:24px 0 10px}h3{font-size:17px}p{margin:10px 0}.panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;margin:18px 0}.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end}label{display:grid;gap:5px;flex:1;min-width:180px}select,input,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--border);padding:8px 12px;border-radius:6px;max-width:100%}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monospace;margin:10px 0}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--border);text-align:left;padding:8px;vertical-align:top}details{padding:9px 0;border-bottom:1px solid var(--border)}summary{cursor:pointer;overflow-wrap:anywhere}.tag{display:inline-block;padding:3px 8px;border-radius:4px;background:var(--bg);margin:3px 8px 3px 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.muted{font-size:14px;opacity:.85}.query{white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px}.table-wrap{overflow-x:auto}a{color:var(--accent)}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>tool_single_v2：新版 RL 训练样本</h1>
+<p>单轮输入；一次工具调用或不调用；统一 arguments 协议。此页面包含本版全部训练与验证记录，不是另行编写的展示题。</p>
+<section class="panel"><h2>数据组成</h2><div class="table-wrap"><table><thead><tr><th>划分</th><th>总量</th><th>xLAM</th><th>RLLA</th><th>合成（含旧请求对照）</th><th>不调用</th></tr></thead><tbody id="stats"></tbody></table></div>
+<details><summary>构造、标签依据与局限</summary><p>旧样本经过单轮/单调用、schema、参数依据及去重筛选，仍属于继承标签，未宣称逐条语义无误。合成标签来自独立场景规格并经工具能力与 schema 判定器验证；其中存在受控模板重复，不能把全部行数当成独立真实用户问题数。</p><p>合成训练与验证的领域、工具名分离。BFCL 原题、工具和答案均不用于生成；只有独立污染审计读取用户问题进行排除检查。工具调用在此不会执行。没有启动模型训练。</p></details></section>
+<section class="panel"><div class="controls">
+<label>划分<select id="split"><option value="train">训练</option><option value="dev">验证</option></select></label>
+<label>来源<select id="source"><option value="all">全部来源</option><option value="xlam">xLAM 清洗保留</option><option value="rlla">RLLA 清洗保留</option><option value="synthetic">合成（含旧请求对照）</option></select></label>
+<label>任务<select id="task"><option value="all">全部任务</option><option value="single">单候选工具调用</option><option value="multiple">多候选工具选一</option><option value="no_call">不调用</option></select></label>
+<label>具体类型<select id="subtype"><option value="all">全部类型</option></select></label>
+</div><div class="controls" style="margin-top:12px"><label>检索原始问题、ID 或工具名<input id="search" type="search" placeholder="例如：scope、seed_vault、原始问题关键词"></label></div>
+<p id="count" aria-live="polite"></p><div class="row"><button id="prev" type="button">上一个</button><button id="next" type="button">下一个</button><label style="min-width:200px">当前样本<select id="sample"></select></label></div>
+</section>
+<article class="panel" id="detail"><h2 id="sample-title"></h2><div id="meta"></div><h3>用户请求</h3><div class="query" id="query"></div><h3>候选工具</h3><div id="tools"></div><h3>目标动作与参数</h3><pre id="target"></pre><p class="muted">不调用标签不规定固定自然语言回复；训练奖励不验证回复的事实正确性。</p><details><summary>来源、清洗与合成标签依据</summary><pre id="evidence"></pre></details></article>
+<p class="muted">数据说明见同目录 README.md；质量与接入检查见 validation.json；来源与逐条追踪见 manifest.jsonl。</p>
+<script type="application/json" id="dataset">__DATA__</script>
+<script>
+(()=>{
+ const data=JSON.parse(document.getElementById('dataset').textContent),$=id=>document.getElementById(id);
+ const names={legacy_schema_grounded_single_call:'旧数据：独立单调用、schema 与参数依据通过',legacy_scope_counterfactual:'旧请求对照负例：限制工具参数支持范围',direct_call:'直接调用',select_call:'多工具选一',optional_call:'可选参数与默认值',nested_call:'嵌套对象和数组',scope_mismatch:'同域但不支持指定站点',operation_mismatch:'只读工具不支持删除',missing_required:'缺少必填标识',unsupported_detail:'不支持所需枚举格式',no_tools:'没有可用工具',nearby_capability:'只提供相邻能力',paired_supported_scope_mismatch:'配对正例：工具已支持指定站点',paired_supported_nearby_capability:'配对正例：补入正确能力工具'};
+ const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+ Object.entries(data.stats).forEach(([split,s])=>{const tr=el('tr');[split,s.rows,s.sources.xlam||0,s.sources.rlla||0,s.sources.synthetic||0,s.tasks.no_call||0].forEach(v=>tr.append(el('td',v)));$('stats').append(tr)});
+ Object.entries(names).forEach(([k,v])=>{const o=el('option',v);o.value=k;$('subtype').append(o)});
+ let filtered=[],index=0;
+ function show(){
+  $('detail').hidden=!filtered.length;$('prev').disabled=index<=0;$('next').disabled=index>=filtered.length-1;
+  if(!filtered.length)return;
+  const r=filtered[index];$('sample').value=String(index);$('sample-title').textContent=names[r.subtype]||r.subtype;
+  $('meta').replaceChildren(...[r.split,r.source,'ID '+r.id,r.tokens+' tokens',r.quality].map(v=>{const x=el('span',v);x.className='tag';return x}));
+  $('query').textContent=r.query;$('tools').replaceChildren();
+  for(const tool of r.tools){const d=el('details');d.append(el('summary',tool.name+' — '+tool.description),el('pre',JSON.stringify(tool.parameters,null,2)));$('tools').append(d)}
+  if(!r.tools.length)$('tools').append(el('p','本题未提供工具。'));
+  $('target').textContent=JSON.stringify({action:r.calls.length?'call':'no_call',calls:r.calls},null,2);
+  $('evidence').textContent=JSON.stringify({source:r.source,source_id:r.source_id,family:r.family,evidence:r.evidence},null,2);
+ }
+ function filter(){
+  const search=$('search').value.toLocaleLowerCase().trim();
+  filtered=data.rows.filter(r=>r.split===$('split').value&&($('source').value==='all'||r.source===$('source').value)&&($('task').value==='all'||r.task===$('task').value)&&($('subtype').value==='all'||r.subtype===$('subtype').value)&&(!search||[r.query,r.id,...r.tools.map(t=>t.name)].join(' ').toLocaleLowerCase().includes(search)));
+  index=0;$('sample').replaceChildren();filtered.forEach((r,i)=>{const o=el('option',`${i+1}. ${r.source} · ${r.query.slice(0,95)}`);o.value=String(i);$('sample').append(o)});
+  $('count').textContent=`符合筛选的样本：${filtered.length} 条；全数据：${data.rows.length} 条。`;show();
+ }
+ for(const id of ['split','source','task','subtype'])$(id).addEventListener('change',filter);
+ $('search').addEventListener('input',filter);$('sample').addEventListener('change',()=>{index=Number($('sample').value);show()});
+ $('prev').addEventListener('click',()=>{if(index>0)index--;show()});$('next').addEventListener('click',()=>{if(index<filtered.length-1)index++;show()});filter();
+})();
+</script></main></body></html>

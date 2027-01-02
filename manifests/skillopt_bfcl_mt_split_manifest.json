@@ -1,0 +1,79 @@
+{
+  "audit": {
+    "cross_split_nonempty_state_dialogue_first_message_or_path": 0,
+    "cross_split_scenarios": 0,
+    "gold_id_and_turn_count_match": true,
+    "unique_ids": 800
+  },
+  "counts": {
+    "test": {
+      "multi_turn_base": 100,
+      "multi_turn_long_context": 100,
+      "multi_turn_miss_func": 100,
+      "multi_turn_miss_param": 100
+    },
+    "train": {
+      "multi_turn_base": 50,
+      "multi_turn_long_context": 50,
+      "multi_turn_miss_func": 50,
+      "multi_turn_miss_param": 50
+    },
+    "val": {
+      "multi_turn_base": 50,
+      "multi_turn_long_context": 50,
+      "multi_turn_miss_func": 50,
+      "multi_turn_miss_param": 50
+    }
+  },
+  "groups": 192,
+  "joined_scenarios": [
+    [
+      21,
+      22
+    ],
+    [
+      40,
+      43
+    ],
+    [
+      63,
+      83
+    ],
+    [
+      66,
+      70,
+      74
+    ],
+    [
+      100,
+      104,
+      133
+    ],
+    [
+      116,
+      117
+    ]
+  ],
+  "scenarios": 200,
+  "seed": 42,
+  "source_sha256": {
+    "BFCL_v4_multi_turn_base.json": "1a21a995d06fd6f20ba55de7bced30ef953ec35e998f502ec2ecf4d66ef1c43a",
+    "BFCL_v4_multi_turn_long_context.json": "78c3268c5cc8e97c0f4ec6c811b3b9a2bba14323b1830b7a874b06d822749324",
+    "BFCL_v4_multi_turn_miss_func.json": "87d28ce10e37d864b72de85d5732eef2a867b241d6c1c99b4ae682c9e3ea921c",
+    "BFCL_v4_multi_turn_miss_param.json": "f0c66dda3795f5f53e3e1c0cc8ba0246b6761c8f58bdba8317203bf451ab8838",
+    "possible_answer/BFCL_v4_multi_turn_base.json": "1fee67823b317571649177dd89d63969feaae4e810cc7448ee55ba797fb7c8fc",
+    "possible_answer/BFCL_v4_multi_turn_long_context.json": "e82aa0e839c39d23c64a05834f7ae024d7c9738ec21738ecee78dc876e3d0d18",
+    "possible_answer/BFCL_v4_multi_turn_miss_func.json": "69e679b806d1c871b05393a4b95583bb973248e5b8d96c2d7f4ca05e29fc32e6",
+    "possible_answer/BFCL_v4_multi_turn_miss_param.json": "59c442901779e2c31c33abcd566d032e03736e5ad8069de2fe05489873046ecf"
+  },
+  "split_sha256": {
+    "test/tasks.json": "a36043f70f333496824168146246c66b468005cb519d4e4529be649d0a6309c4",
+    "train/tasks.json": "329da824d317d871c202c30569989bdd563c34ff6de7eeb5ed2f805b77f6ef58",
+    "val/tasks.json": "fda474782542fb9601a264a4f0e6d0a902796640b58f4f1049ecc70f541130ab"
+  },
+  "total": {
+    "test": 400,
+    "train": 200,
+    "val": 200
+  }
+}

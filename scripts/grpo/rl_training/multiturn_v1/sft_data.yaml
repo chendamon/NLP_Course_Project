@@ -1,0 +1,17 @@
+# Merge these data overrides into verl's FSDP SFT configuration.
+# GPU training has not been launched or memory-profiled by this data release.
+data:
+  train_files: ${oc.env:GRPO_ROOT}/rl_data/tool_multiturn_v1_bfcl_v2/sft/train.parquet
+  val_files: ${oc.env:GRPO_ROOT}/rl_data/tool_multiturn_v1_bfcl_v2/sft/dev.parquet
+  max_length: 14336
+  truncation: error
+  custom_cls:
+    path: ${oc.env:GRPO_ROOT}/rl_data/multiturn_v1_src/sft_dataset.py
+    name: DecisionSFTDataset
+  # Add as +data.retention_repeat=12 if composing with a structured Hydra config.
+  retention_repeat: 12
+  micro_batch_size_per_gpu: 1
+  train_batch_size: 64
+
+# Protocol is enforced by the executable launcher and shared parser.
+output_protocol: bfcl_qwen_fc_v2

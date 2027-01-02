@@ -1,0 +1,31 @@
+# Local inputs and downstream checkouts
+/gorilla/
+/xlam/
+/Qwen/
+/toolRL/upstream/
+/rl_data/tool_single_*/
+/rl_data/tool_multiturn_*/
+/rl_data/xlam_v1/
+/rl_data/backups/
+# Generated datasets, logs, exports and evaluation records
+/checkpoints/
+checkpoints/
+*.log
+*.parquet
+*.jsonl
+*.safetensors
+*.ckpt
+*.pth
+*.pkl
+*.npz
+*.arrow
+*.lock
+preview.html
+checks/
+runs/
+outputs/
+wandb/
+ray_results/
+bfcl_runs/
+rl_runs/
+rl_models/
